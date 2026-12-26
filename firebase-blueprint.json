@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user companion preferences and metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "nickname": { "type": "string", "description": "Preferred user nickname." },
+        "personality": { "type": "string", "description": "Selected companion personality enum name." },
+        "preferredLanguage": { "type": "string", "description": "Language preference enum name." },
+        "activeMode": { "type": "string", "description": "Active AI operating mode enum name." },
+        "customInstructions": { "type": "string", "description": "Optional custom companion instructions." },
+        "memoryEnabled": { "type": "boolean", "description": "Whether memory saving is enabled." },
+        "cloudSyncEnabled": { "type": "boolean", "description": "Whether optional Firestore sync is enabled." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "nickname", "personality", "preferredLanguage", "activeMode", "memoryEnabled", "cloudSyncEnabled", "createdAt", "updatedAt"]
+    },
+    "MemoryItem": {
+      "title": "MemoryItem",
+      "description": "User-controlled long-term memory entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Short summary title." },
+        "content": { "type": "string", "description": "Memory content body." },
+        "category": { "type": "string", "description": "Category enum name (PREFERENCE, GOAL, NOTE, LEARNING, SUMMARY, INSTRUCTION)." },
+        "pinned": { "type": "boolean", "description": "Whether the memory is pinned." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "content", "category", "pinned", "createdAt", "updatedAt"]
+    },
+    "PlannerTask": {
+      "title": "PlannerTask",
+      "description": "Daily planner task or reminder item.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Task title." },
+        "notes": { "type": "string", "description": "Optional details." },
+        "priority": { "type": "string", "description": "LOW, MEDIUM, HIGH." },
+        "dueLabel": { "type": "string", "description": "Display due date/time string." },
+        "completed": { "type": "boolean", "description": "Completion flag." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "notes", "priority", "dueLabel", "completed", "createdAt", "updatedAt"]
+    },
+    "UserNote": {
+      "title": "UserNote",
+      "description": "Saved text or voice note.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Note title." },
+        "body": { "type": "string", "description": "Note body text." },
+        "sourceType": { "type": "string", "description": "TEXT, VOICE, DOCUMENT, AI." },
+        "pinned": { "type": "boolean", "description": "Whether pinned." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "body", "sourceType", "pinned", "createdAt", "updatedAt"]
+    },
+    "HabitItem": {
+      "title": "HabitItem",
+      "description": "Daily habit tracker entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Habit title." },
+        "streak": { "type": "integer", "description": "Current streak count." },
+        "completedToday": { "type": "boolean", "description": "Whether completed today." },
+        "targetLabel": { "type": "string", "description": "Target cadence label." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "streak", "completedToday", "targetLabel", "createdAt", "updatedAt"]
+    },
+    "AutomationRule": {
+      "title": "AutomationRule",
+      "description": "User-defined assistant automation rule.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "title": { "type": "string", "description": "Rule name." },
+        "triggerLabel": { "type": "string", "description": "When to trigger." },
+        "actionCommand": { "type": "string", "description": "Command routed to CommandRouter." },
+        "enabled": { "type": "boolean", "description": "Whether active." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "title", "triggerLabel", "actionCommand", "enabled", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user Kaveri companion profile and settings."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/MemoryItem" },
+      "description": "User-owned long-term AI memories."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTask" },
+      "description": "User-owned planner tasks."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/UserNote" },
+      "description": "User-owned notes and voice transcripts."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/HabitItem" },
+      "description": "User-owned daily habits."
+    },
+    "/users/{userId}/automations/{ruleId}": {
+      "schema": { "$ref": "#/entities/AutomationRule" },
+      "description": "User-owned automation rules."
+    }
+  }
+}

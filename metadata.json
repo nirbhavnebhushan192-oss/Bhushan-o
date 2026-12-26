@@ -1,0 +1,6 @@
+{
+  "name": "Kaveri AI",
+  "description": "Intelligent personal AI companion with Gemini chat, multilingual voice, interactive avatar, memory, agent commands, vision, document AI, education tutor, and coding lab.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
